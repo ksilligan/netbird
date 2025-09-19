@@ -154,7 +154,7 @@ func (am *DefaultAccountManager) getJWTGroupsChanges(user *types.User, groups []
 			}
 			newGroupsToCreate = append(newGroupsToCreate, group)
 		}
-		if group.Issued == types.GroupIssuedJWT {
+		if group.Issued == types.GroupIssuedJWT || group.Issued == types.GroupIssuedAPI {
 			newUserAutoGroups = append(newUserAutoGroups, group.ID)
 			modified = true
 		}
